@@ -8,6 +8,7 @@ import { Nav, type NavItem } from "@/components/Nav";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { Track } from "@/components/Track";
 import { siteInfo } from "@/lib/site";
+import { unreadCount } from "@/lib/messages";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 
 const FOOTER: { title: string; links: [string, string][] }[] = [
   { title: "Lilalink", links: [["/a-propos", "Qui sommes-nous"], ["/comment-ca-marche", "Comment ça marche"], ["/contact", "Nous contacter"]] },
-  { title: "Envoyer un colis", links: [["/", "Trouver un GP"], ["/demandes", "Mes demandes"], ["/objets-interdits", "Objets interdits"]] },
+  { title: "Envoyer un colis", links: [["/", "Trouver un GP"], ["/demandes", "Mes demandes"], ["/messages", "Mes messages"], ["/objets-interdits", "Objets interdits"]] },
   { title: "Devenir GP", links: [["/gp/publier", "Publier un trajet"], ["/gp/verification", "Badge GP vérifié"], ["/gp", "Espace GP"]] },
   { title: "Aide et confiance", links: [["/aide", "Questions fréquentes"], ["/signaler", "Signaler un problème"], ["/confidentialite", "Vos données"]] },
 ];
@@ -39,6 +40,7 @@ async function navItems(): Promise<{ items: NavItem[]; user: Awaited<ReturnType<
   const items: NavItem[] = [{ href: "/", label: "Trouver un GP" }];
   if (!user) return { items: [...items, { href: "/connexion", label: "Se connecter" }], user };
 
+  items.push({ href: "/messages", label: "Messages", count: await unreadCount(user.id), live: "messages" });
   items.push({ href: "/demandes", label: "Mes demandes" });
   if (user.role === "gp" || user.role === "admin") {
     const [{ n }] = await db

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { sendMessage } from "@/app/actions";
+import { MESSAGES_READ_EVENT } from "@/components/Nav";
 
 type Msg = { id: number; senderId: number; body: string; createdAt: string };
 
@@ -21,6 +22,7 @@ export function Chat(p: { requestId: number; meId: number; otherName: string; in
       const res = await fetch(`/api/demandes/${p.requestId}/messages?apres=${after}`, { cache: "no-store" });
       if (!res.ok) return;
       const data: { messages: Msg[]; status: string } = await res.json();
+      if (data.messages.some((x) => x.senderId !== p.meId)) window.dispatchEvent(new Event(MESSAGES_READ_EVENT));
       if (data.messages.length) setMsgs((m) => [...m, ...data.messages.filter((x) => !m.some((y) => y.id === x.id))]);
       if (data.status !== lastStatus.current) {
         lastStatus.current = data.status;
@@ -37,6 +39,11 @@ export function Chat(p: { requestId: number; meId: number; otherName: string; in
     }, 5000);
     return () => clearInterval(t);
   }, [refresh]);
+
+  // La page vient de marquer la discussion comme lue : on met le badge du menu à jour.
+  useEffect(() => {
+    window.dispatchEvent(new Event(MESSAGES_READ_EVENT));
+  }, []);
 
   useEffect(() => {
     box.current?.scrollTo({ top: box.current.scrollHeight });

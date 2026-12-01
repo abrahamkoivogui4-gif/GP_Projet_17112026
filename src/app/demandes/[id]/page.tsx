@@ -11,6 +11,7 @@ import { adminMarkDelivered, cancelRequest, regenerateCode } from "@/app/actions
 import { Chat } from "@/components/Chat";
 import { DecisionForm, DeliveryCodeForm, ReviewForm } from "@/components/RequestForms";
 import { StatusPill } from "@/components/StatusPill";
+import { markRead } from "@/lib/messages";
 import { RequestSteps } from "@/components/RequestSteps";
 import { Stars } from "@/components/Stars";
 import { TripRoute } from "@/components/TripCard";
@@ -39,6 +40,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     db.query.reviews.findFirst({ where: eq(reviews.requestId, r.id) }),
   ]);
   if (!gp || !client) notFound();
+  if (side !== "admin" && msgs.length) await markRead(u.id, r.id, msgs[msgs.length - 1].id);
 
   const other = side === "gp" ? client : gp;
   const st = r.status;

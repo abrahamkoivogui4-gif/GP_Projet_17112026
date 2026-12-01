@@ -6,6 +6,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   serial,
   smallint,
   text,
@@ -114,6 +115,21 @@ export const messages = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("messages_request_idx").on(t.requestId, t.id)],
+);
+
+/** Dernier message lu par chaque participant d'une demande (pour le badge « non lus »). */
+export const messageReads = pgTable(
+  "message_reads",
+  {
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    requestId: integer("request_id")
+      .notNull()
+      .references(() => requests.id, { onDelete: "cascade" }),
+    lastReadId: integer("last_read_id").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.requestId] })],
 );
 
 export const reviews = pgTable(

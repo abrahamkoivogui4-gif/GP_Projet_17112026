@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { messages } from "@/db/schema";
 import { getUser } from "@/lib/auth";
 import { loadRequestFor } from "@/lib/requests";
+import { markRead } from "@/lib/messages";
 
 export const dynamic = "force-dynamic";
 
@@ -20,5 +21,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     .where(and(eq(messages.requestId, row.r.id), gt(messages.id, after)))
     .orderBy(asc(messages.id))
     .limit(200);
+  if (row.side !== "admin" && list.length) await markRead(u.id, row.r.id, list[list.length - 1].id);
   return NextResponse.json({ messages: list, status: row.r.status });
 }

@@ -2,6 +2,12 @@
 
 Le plus récent en haut. Chaque ligne correspond à une branche (chacune contient les précédentes).
 
+## Décembre 2026
+
+| Date | Branche | Évolution |
+| --- | --- | --- |
+| 01/12 | `messagerie` | Page **Messages** : toutes les discussions (en cours et terminées), la plus récente en premier ; **badge rouge** du nombre de messages non lus dans le menu, mis à jour sans recharger la page. Les messages échangés avant la mise à jour sont considérés comme lus. |
+
 ## Novembre 2026
 
 | Date | Branche | Évolution |
