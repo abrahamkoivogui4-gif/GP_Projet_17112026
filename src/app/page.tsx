@@ -22,7 +22,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
         <div className="pagein heroin">
           <div className="herotext">
             <h1>
-              Envoyez vos colis avec un <em>GP de confiance</em>
+              Vos colis <em>entre de bonnes mains</em>
             </h1>
             <p className="lead">De l&apos;Occident (Europe, Canada, États-Unis) vers la Guinée et l&apos;Afrique de l&apos;Ouest, avec des voyageurs vérifiés et notés par les expéditeurs.</p>
             <form className="search" method="get" action="/">
